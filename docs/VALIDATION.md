@@ -1,15 +1,17 @@
 # Validation scope
 
-## Public version 0.1.1
+## Version 0.1.2
 
-The [WordPress.org listing](https://wordpress.org/plugins/nakaryu-autoload-inspector/) currently serves version 0.1.1. Its downloaded ZIP was compared file by file with the locally built 0.1.1 package on 2026-10-26; all ten allowlisted plugin files matched. GitHub has not published a corresponding 0.1.1 release tag yet.
+The installable package is built from a ten-file allowlist. The builder checks that `project.json`, the plugin header, the report version and the WordPress.org stable tag agree. Its source archive also contains tests and build instructions. Version 0.1.2 changes installation guidance, copyright notices and package validation; the report queries and interface behavior are unchanged.
 
-Before WordPress.org publication, the installable ZIP passed official Plugin Check 2.1.0 in new-submission mode with the full default check set, runtime checks and low-severity findings included. Activation and a basic WP-CLI report without option names passed in a disposable WordPress 7.1.3 / PHP 8.5.5 installation with SQLite Database Integration 3.0.2 and synthetic data. These are point checks, not a compatibility matrix.
+On 2026-12-07, the package activated on a disposable WordPress 7.1.5 / PHP 8.4.26 installation using SQLite Database Integration 3.1.3. A WP-CLI report returned version 0.1.2 and omitted option names by default. Official Plugin Check 2.2.0 completed in both `update` and `new` modes, with runtime and low-severity checks included, without findings. These are point checks, not a compatibility matrix.
 
-## Source checks added after 0.1.1 publication
+`php tests/run.php` uses an isolated in-memory SQLite options table and a small WordPress database adapter. It checks current-site table selection, filtered autoload states, UTF-8 byte counts, size ordering and limits, default omission and explicit inclusion of option names, empty states, invalid limits and database-error handling. It also checks that report queries are SELECT-only and error suppression is restored. CI runs this test on PHP 7.4, 8.1, 8.3 and 8.5 alongside syntax and deterministic packaging checks.
 
-`php tests/run.php` uses an isolated in-memory SQLite options table and a small WordPress database adapter. It verifies current-site table selection, the runtime's filtered autoload states, UTF-8 byte counts, size ordering and limits, default omission and explicit inclusion of option names, empty-state behavior, invalid limits and database-error handling. It checks that the report queries are SELECT-only and that error suppression is restored. The test runs in CI on PHP 7.4, 8.1, 8.3 and 8.5 alongside syntax and deterministic packaging checks.
+The `wordpress-mysql` CI job installs disposable WordPress 7.1.4, PHP 8.4 and MySQL 8. It activates the packaged plugin and runs `tests/wordpress-mysql.php` under WP-CLI. Six synthetic options cover four autoload states, two excluded states, multibyte stored bytes, opt-in names, a runtime state filter and cleanup. The test refuses to run outside a local `localhost` WordPress installation.
 
-The separate `wordpress-mysql` CI job installs disposable WordPress 7.1.4, PHP 8.4 and MySQL 8. It activates the unchanged plugin code and runs `tests/wordpress-mysql.php` under WP-CLI. Six synthetic options cover WordPress's four autoload states, two excluded states, multibyte stored bytes, opt-in names, a runtime state filter and cleanup. The test refuses to run outside a local `localhost` WordPress installation.
+These checks do not prove admin capability/nonce handling, browser rendering, multisite operation, MariaDB behavior or production performance. Two live queries are not a snapshot. Minimum WordPress/PHP versions are implementation targets; the full matrix remains unverified.
 
-The SQLite adapter and this MySQL job do not prove admin capability/nonce handling, rendering, multisite operation, MariaDB behavior or production performance. Two live queries are not a snapshot. Minimum WordPress/PHP versions are implementation targets; the full matrix remains unverified. These source checks have not been released as a new plugin version.
+## Earlier release
+
+The WordPress.org 0.1.1 ZIP was compared file by file with its local package on 2026-10-26; all ten allowlisted plugin files matched. Before that publication, official Plugin Check 2.1.0, activation and a basic WP-CLI report passed on an isolated WordPress 7.1.3 / PHP 8.5.5 installation with SQLite Database Integration 3.0.2.

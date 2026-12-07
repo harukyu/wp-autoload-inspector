@@ -2,7 +2,7 @@
 
 [![Syntax, behavior and packaging](https://github.com/harukyu/wp-autoload-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/harukyu/wp-autoload-inspector/actions/workflows/ci.yml)
 
-A small, read-only WordPress plugin by **[Nakaryu GmbH](https://nakaryu.de)** for investigating the database size of autoloaded options. Admin screen and WP-CLI command. **Developer preview 0.1.1: Plugin Check and isolated activation/basic CLI checks passed; broader integration remains unverified.**
+A small, read-only WordPress plugin by **[Nakaryu GmbH](https://nakaryu.de)** for investigating the database size of autoloaded options. Admin screen and WP-CLI command. **Developer preview 0.1.2: isolated WordPress/MySQL and Plugin Check checks passed; broader integration remains unverified.**
 
 [Deutsche Anleitung](docs/DE.md) · [WordPress.org](https://wordpress.org/plugins/nakaryu-autoload-inspector/) · [Validation scope](docs/VALIDATION.md)
 
@@ -12,7 +12,7 @@ When a WordPress installation accumulates settings, developers need to see where
 
 ## Install and use
 
-Install [Nakaryu Autoload Inspector from WordPress.org](https://wordpress.org/plugins/nakaryu-autoload-inspector/), or build `nakaryu-autoload-inspector-0.1.1.zip` using `python3 tools/package.py` and upload it via **Plugins → Add New → Upload Plugin**. Activate, then open **Tools → Autoload Inspector** and click **Inspect current site**. Use an isolated development installation for this preview.
+Install [Nakaryu Autoload Inspector from WordPress.org](https://wordpress.org/plugins/nakaryu-autoload-inspector/), or build `nakaryu-autoload-inspector-0.1.2.zip` using `python3 tools/package.py` and upload it via **Plugins → Add New → Upload Plugin**. Activate, then open **Tools → Autoload Inspector** and click **Inspect current site**. Use an isolated development installation for this preview.
 
 Use the plugin ZIP, not the `-source.zip` archive or GitHub's automatic Source code ZIP. Designed for WordPress 6.0+ and PHP 7.4+; these are implementation targets, not a validated compatibility matrix. No Composer or external service account is needed.
 
@@ -60,7 +60,7 @@ php tests/run.php
 python3 tools/package.py
 ```
 
-CI checks PHP syntax and isolated SQL report behavior on 7.4, 8.1, 8.3 and 8.5, then builds deterministic plugin/source ZIPs with SHA-256 sidecars. The SQLite test covers byte counts, current-site table selection, runtime autoload states, output privacy, limits and database failures. A separate job runs the unchanged plugin code against WordPress 7.1.4, PHP 8.4 and MySQL 8 with synthetic options. Admin permissions, rendering, multisite and production performance remain unverified. Version 0.1.1 additionally passed official Plugin Check and isolated activation/basic WP-CLI checks. See [validation scope](docs/VALIDATION.md).
+CI checks PHP syntax and isolated SQL report behavior on 7.4, 8.1, 8.3 and 8.5, then builds deterministic plugin/source ZIPs with SHA-256 sidecars. The SQLite test covers byte counts, current-site table selection, runtime autoload states, output privacy, limits and database failures. A separate job runs the report against WordPress 7.1.4, PHP 8.4 and MySQL 8 with synthetic options. The build also rejects a WordPress.org stable tag that differs from the plugin version. Admin permissions, rendering, multisite and production performance remain unverified. See [validation scope](docs/VALIDATION.md).
 
 ## References
 

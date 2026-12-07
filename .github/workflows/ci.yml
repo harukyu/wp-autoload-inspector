@@ -60,8 +60,10 @@ jobs:
             --url=http://localhost --title='Autoload report test' --admin_user=ci \
             --admin_password=ci-only --admin_email=ci@example.invalid --skip-email
           python3 tools/package.py
+          # Keep the integration install aligned with the package metadata on every release.
+          PLUGIN_ZIP=$(python3 -c 'import json; m=json.load(open("project.json")); print("dist/%s-%s.zip" % (m["slug"], m["version"]))')
           php "$RUNNER_TEMP/wp-cli.phar" plugin install \
-            "$GITHUB_WORKSPACE/dist/nakaryu-autoload-inspector-0.1.1.zip" \
+            "$GITHUB_WORKSPACE/$PLUGIN_ZIP" \
             --activate --path="$RUNNER_TEMP/wp"
       - name: Check report against real WordPress and MySQL
         run: |
