@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 — 2026-12-07
 
-- Add isolated behavioral tests for autoload state selection, stored byte sizes, current-site scope, optional names, errors and report limits.
-- Run the behavioral checks in CI and correct the validation and installation documentation.
+- Correct WordPress.org installation instructions to use its current download instead of an older GitHub release.
+- Add explicit Max Wellner / Nakaryu GmbH copyright notices to the plugin PHP files.
+- Include the previously added SQLite and WordPress/MySQL behavioral checks in the versioned documentation; plugin report behavior is unchanged.
+- Reject a mismatched WordPress.org stable tag during package assembly.
 
 ## 0.1.1 — 2026-10-07
 

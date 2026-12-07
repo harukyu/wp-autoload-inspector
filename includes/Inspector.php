@@ -1,9 +1,15 @@
 <?php
+/**
+ * Read-only size reporting for the current WordPress options table.
+ *
+ * Copyright 2026 Max Wellner / Nakaryu GmbH.
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
 namespace Nakaryu\AutoloadInspector;
 if (!defined('ABSPATH')) { exit; }
 
 final class Inspector {
-    const VERSION = '0.1.1';
+    const VERSION = '0.1.2';
 
     /** SELECT-only inspection of current site's options table; never fetch values. */
     public static function collect($database, $include_names = false, $top = 20) {

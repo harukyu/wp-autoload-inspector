@@ -1,7 +1,7 @@
 {
   "slug": "nakaryu-autoload-inspector",
   "title": "Autoload Inspector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "module": "includes/Inspector.php",
   "plugin_files": [
     "nakaryu-autoload-inspector.php",

@@ -1,6 +1,6 @@
 # Autoload Inspector – deutsche Kurzanleitung
 
-**Vorabversion 0.1.1:** Offizieller Plugin Check sowie lokale Aktivierung und einfache WP-CLI-Prüfungen abgeschlossen. Die umfassende Integration bleibt ungeprüft.
+**Vorabversion 0.1.2:** Offizieller Plugin Check sowie lokale Aktivierung, einfache WP-CLI-Prüfungen und ein WordPress/MySQL-Test mit synthetischen Optionen abgeschlossen. Die umfassende Integration bleibt ungeprüft.
 
 ## Zweck
 
@@ -8,7 +8,7 @@ Zeigt die gespeicherte Gesamtgröße automatisch geladener Einstellungen und die
 
 ## Installation
 
-1. Paket mit `python3 tools/package.py` bauen; die installierbare Datei heißt `nakaryu-autoload-inspector-0.1.1.zip`.
+1. [Plugin bei WordPress.org installieren](https://wordpress.org/plugins/nakaryu-autoload-inspector/) oder das Paket mit `python3 tools/package.py` bauen; die installierbare Datei heißt `nakaryu-autoload-inspector-0.1.2.zip`.
 2. Auf einer Entwicklungsinstallation unter **Plugins → Installieren → Plugin hochladen** installieren und aktivieren.
 3. **Werkzeuge → Autoload Inspector** öffnen und die Prüfung starten.
 

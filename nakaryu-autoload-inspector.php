@@ -3,13 +3,14 @@
  * Plugin Name: Nakaryu Autoload Inspector
  * Plugin URI: https://github.com/harukyu/wp-autoload-inspector
  * Description: Read-only database size report for autoloaded WordPress options. No option values are read or displayed.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Nakaryu GmbH
  * Author URI: https://nakaryu.de
  * License: GPL-2.0-or-later
  * Text Domain: nakaryu-autoload-inspector
+ * Copyright 2026 Max Wellner / Nakaryu GmbH.
  */
 namespace Nakaryu\AutoloadInspector;
 if (!defined('ABSPATH')) { exit; }
