@@ -1,9 +1,19 @@
-name: Developer preview downloads
+name: Release downloads
 on:
+  # A versioned WordPress.org package is the gate for an automatic GitHub release.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+      - project.json
+      - tools/verify_wordpress.py
+  workflow_dispatch:
   release:
     types: [published]
+
 permissions:
   contents: write
+
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -12,13 +22,46 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
-      - name: Verify release version
+      - name: Verify manually published release version
+        if: github.event_name == 'release'
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: python -c 'import json, os; assert os.environ["RELEASE_TAG"] == "v" + json.load(open("project.json"))["version"]'
       - name: Build publication archives
         run: python tools/package.py
-      - name: Attach plugin and source downloads
+      - name: Verify public WordPress.org package
+        run: python tools/verify_wordpress.py
+      - name: Publish matching GitHub release
+        if: github.event_name != 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="$(python -c 'import json; print(json.load(open("project.json"))["version"])')"
+          RELEASE_TAG="v$VERSION"
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          awk -v version="$VERSION" '
+            $1 == "##" && $2 == version { section = 1; next }
+            section && $1 == "##" { exit }
+            section { print }
+          ' CHANGELOG.md > "$NOTES"
+          test -s "$NOTES"
+
+          # A draft can be resumed after an interrupted asset upload. A published
+          # release is left alone, so a later main push cannot rewrite its files.
+          if gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft > "$RUNNER_TEMP/release-state" 2>/dev/null; then
+            if [ "$(cat "$RUNNER_TEMP/release-state")" = false ]; then
+              echo "Release $RELEASE_TAG is already public."
+              exit 0
+            fi
+          else
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
+              --title "Autoload Inspector $RELEASE_TAG" --notes-file "$NOTES" --draft
+          fi
+          gh release upload "$RELEASE_TAG" dist/*.zip dist/*.sha256 --clobber
+          gh release edit "$RELEASE_TAG" --draft=false
+      - name: Attach downloads to manually published release
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
